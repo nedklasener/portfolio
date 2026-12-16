@@ -1,0 +1,85 @@
+/* Editorial case study layout; scoped to project pages. */
+.project-page .intro.detail {
+  padding-block: clamp(1.45rem, 4vw, 3.75rem) clamp(1.3rem, 3vw, 2.6rem);
+}
+.project-page .intro.detail h1 {
+  max-width: 20ch;
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.case-story {
+  --gutter: clamp(.8rem, 2vw, 1.55rem);
+  --chapter-spacing: clamp(2.75rem, 6vw, 6rem);
+  display: grid;
+  gap: var(--chapter-spacing);
+}
+.case-story p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+.case-story h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.7rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.case-story .artwork-link {
+  display: block;
+  cursor: zoom-in;
+}
+.case-hero {
+  width: 100%;
+}
+.case-overview {
+  display: grid;
+  gap: 1.3rem clamp(2rem, 5vw, 6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.case-overview section {
+  display: grid;
+  gap: .55rem;
+  align-content: start;
+}
+.case-overview h2 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  letter-spacing: -.025em;
+}
+.case-chapter {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.1rem, 2.8vw, 2.4rem);
+}
+.case-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: .65rem clamp(1.5rem, 4vw, 4.5rem);
+  align-items: start;
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+}
+.case-gallery, .case-row {
+  display: grid;
+  gap: var(--gutter);
+}
+.case-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.case-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.case-row--making {
+  grid-template-columns: minmax(0, 1.77fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.case-row--identity {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.78fr);
+}
+@media (max-width: 690px) {
+  .case-overview, .case-heading, .case-row { grid-template-columns: minmax(0, 1fr); }
+  .case-row--making { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-row--making > :first-child { grid-column: 1 / -1; }
+  .case-row--posters { max-width: 26rem; margin-inline: auto; }
+  .case-row--identity > :first-child { max-width: 24rem; }
+}
