@@ -1,5 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ned Klasener | Portfolio</title><body><main><h1>Ned Klasener</h1><p><a id="home" href="/portfolio/">Return to selected work</a></p></main><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ned Klasener | Portfolio</title><body><main><h1>Page not found</h1><p><a id="home" href="/portfolio/">Return to selected work</a></p></main><script>
 const base='/portfolio/';
-const routes=new Set(['work','contact','cold-water-swimming-champs-posters','neti','saved','hhhhh','segue','kronenbourg-1664']);
-if(location.pathname.startsWith(base)){const route=location.pathname.slice(base.length).replace(/\/$/,'');if(routes.has(route))location.replace(base+'#'+route);}
+const routes = new Set(["work", "contact", "cold-water-swimming-champs-posters", "neti", "saved", "hhhhh", "segue", "kronenbourg-1664"]);
+if(location.pathname.startsWith(base)){
+  const route=location.pathname.slice(base.length).replace(/[/]$/,'');
+  if(routes.has(route))location.replace(base+(route==='work'?'':route+'.html'));
+}
 </script></body></html>
